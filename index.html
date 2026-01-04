@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeQuest ASK T1 | SP 2.2.6</title>
+
+    <style>
+        :root{
+            --bg-dark:#1e272e;
+            --card:#d2dae2;
+            --primary:#2f3542;
+            --yellow:#fbc531;
+            --green:#44bd32;
+            --blue:#40739e;
+        }
+        body{
+            margin:0;
+            font-family:'Segoe UI',sans-serif;
+            background:
+            linear-gradient(rgba(30,39,46,.9),rgba(30,39,46,.9)),
+            url('https://i.pinimg.com/originals/2a/80/99/2a809971d766874d84294e2301cb0d03.gif');
+            background-size:cover;
+            color:white;
+            min-height: 100vh;
+        }
+        .header{
+            padding:20px;
+            background:rgba(30,39,46,.95);
+            border-bottom:4px solid var(--yellow);
+            text-align: center;
+        }
+        .header h1{margin:0;color:var(--yellow); font-family: 'Courier New', Courier, monospace;}
+        
+        .container{max-width:800px;margin:auto;padding:20px}
+        
+        .card{
+            background:var(--card);
+            color:var(--primary);
+            padding:20px;
+            border:4px solid var(--primary);
+            margin-bottom:20px;
+            box-shadow:6px 6px 0 rgba(0,0,0,.3);
+            border-radius: 5px;
+        }
+
+        /* MENU STYLE */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .menu-btn {
+            background: var(--blue);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            border: 4px solid white;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+            text-decoration: none;
+            display: block;
+        }
+        .menu-btn:hover {
+            transform: scale(1.05);
+            background: var(--yellow);
+            color: black;
+            border-color: black;
+        }
+
+        /* FORM ELEMENTS */
+        input,select,button.calc-btn{
+            width:100%;
+            padding:10px;
+            margin-top:8px;
+            box-sizing: border-box; /* Fix padding issue */
+        }
+        button.calc-btn{
+            background:var(--green);
+            border:none;
+            font-weight:bold;
+            cursor:pointer;
+            border: 2px solid white;
+            color: white;
+        }
+        button.calc-btn:hover{
+            background:var(--primary);
+            border-color: var(--green);
+        }
+
+        /* TABLE */
+        table{
+            width:100%;
+            border-collapse:collapse;
+            margin-top:10px;
+        }
+        th,td{
+            border:2px solid var(--primary);
+            padding:10px;
+            text-align:center;
+        }
+        th{
+            background:var(--blue);
+            color:white;
+        }
+        .result{
+            margin-top:15px;
+            font-weight:bold;
+            padding: 10px;
+            background: white;
+            border: 2px dashed var(--primary);
+            text-align: center;
+        }
+        
+        /* PAGE CONTROL */
+        .page-section {
+            display: none; /* Hide all pages by default */
+            animation: fadeIn 0.5s;
+        }
+        .active-page {
+            display: block; /* Only show active page */
+        }
+
+        .back-btn {
+            background: var(--primary);
+            color: white;
+            border: 2px solid var(--yellow);
+            padding: 10px 20px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .back-btn:hover {
+            background: var(--yellow);
+            color: black;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer{
+            text-align:center;
+            opacity:.7;
+            margin-top:30px;
+            font-size: 0.8em;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>CODEQUEST ASK T1</h1>
+    <p>Standard Pembelajaran 2.2.6</p>
+</div>
+
+<div class="container">
+
+    <div id="home-page" class="page-section active-page">
+        <div class="card">
+            <h2 style="text-align:center;">MENU UTAMA</h2>
+            <p style="text-align:center; margin-bottom:20px;">Sila pilih modul pembelajaran:</p>
+            
+            <div class="menu-grid">
+                <div class="menu-btn" onclick="goToPage('page-penukaran')">🔄 Penukaran Unit Data</div>
+                <div class="menu-btn" onclick="goToPage('page-imej')">🖼️ Kiraan Saiz Imej</div>
+                <div class="menu-btn" onclick="goToPage('page-audio')">🎵 Kiraan Saiz Audio</div>
+                <div class="menu-btn" onclick="goToPage('page-ringkasan')">📝 Ringkasan Unit</div>
+                <div class="menu-btn" onclick="goToPage('page-kbat')">🧠 Soalan KBAT</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-penukaran" class="page-section">
+        <button class="back-btn" onclick="goHome()">⬅ KEMBALI KE MENU</button>
+        <div class="card">
+            <h2>🔄 Penukaran Unit Data</h2>
+            <p>Masukkan nilai untuk menukar antara KB dan MB.</p>
+            <input type="number" id="nilai" placeholder="Masukkan nilai">
+            <select id="unit">
+                <option value="kb-mb">KB → MB</option>
+                <option value="mb-kb">MB → KB</option>
+            </select>
+            <button class="calc-btn" onclick="tukarUnit()">TUKAR UNIT</button>
+            <div class="result" id="outUnit">Hasil akan muncul di sini...</div>
+        </div>
+    </div>
+
+    <div id="page-imej" class="page-section">
+        <button class="back-btn" onclick="goHome()">⬅ KEMBALI KE MENU</button>
+        <div class="card">
+            <h2>🖼️ Kiraan Saiz Imej</h2>
+            <p>Formula: Lebar x Tinggi x Kedalaman Warna / 8</p>
+            <input type="number" id="lebar" placeholder="Lebar (piksel)">
+            <input type="number" id="tinggi" placeholder="Tinggi (piksel)">
+            <input type="number" id="warna" placeholder="Kedalaman warna (bit)">
+            <button class="calc-btn" onclick="kiraImej()">KIRA SAIZ IMEJ</button>
+            <div class="result" id="outImej">Hasil akan muncul di sini...</div>
+        </div>
+    </div>
+
+    <div id="page-audio" class="page-section">
+        <button class="back-btn" onclick="goHome()">⬅ KEMBALI KE MENU</button>
+        <div class="card">
+            <h2>🎵 Kiraan Saiz Audio</h2>
+            <p>Formula: Kadar bit x Durasi / 8</p>
+            <input type="number" id="bitrate" placeholder="Kadar bit (kbps)">
+            <input type="number" id="durasi" placeholder="Tempoh (saat)">
+            <button class="calc-btn" onclick="kiraAudio()">KIRA SAIZ AUDIO</button>
+            <div class="result" id="outAudio">Hasil akan muncul di sini...</div>
+        </div>
+    </div>
+
+    <div id="page-ringkasan" class="page-section">
+        <button class="back-btn" onclick="goHome()">⬅ KEMBALI KE MENU</button>
+        <div class="card">
+            <h2>📝 Ringkasan Unit Data</h2>
+            <table>
+                <tr><th>Unit</th><th>Nilai</th></tr>
+                <tr><td>1 Bait (B)</td><td>8 bit</td></tr>
+                <tr><td>1 Kilobait (KB)</td><td>1024 Bait</td></tr>
+                <tr><td>1 Megabait (MB)</td><td>1024 KB</td></tr>
+                <tr><td>1 Gigabait (GB)</td><td>1024 MB</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <div id="page-kbat" class="page-section">
+        <button class="back-btn" onclick="goHome()">⬅ KEMBALI KE MENU</button>
+        <div class="card">
+            <h2>🧠 Soalan KBAT</h2>
+            <p style="font-size:1.1em; line-height:1.6;">
+                <strong>Soalan:</strong><br>
+                Mengapakah imej beresolusi tinggi dan audio berkualiti tinggi
+                memerlukan ruang storan yang lebih besar?
+            </p>
+            <hr style="border:1px solid var(--primary); opacity:0.3; margin:15px 0;">
+            <p>
+                <strong>Cadangan Jawapan:</strong><br>
+                Kerana ia mengandungi lebih banyak data (piksel lebih padat atau kadar bit lebih tinggi) untuk menghasilkan kualiti yang lebih jelas dan terperinci.
+            </p>
+        </div>
+    </div>
+
+    <div class="footer">
+        CODEQUEST ASK TINGKATAN 1 | SP 2.2.6
+    </div>
+
+</div>
+
+<script>
+    // FUNGSI NAVIGASI HALAMAN
+    function goToPage(pageId) {
+        // Sembunyikan semua page
+        let pages = document.querySelectorAll('.page-section');
+        pages.forEach(page => {
+            page.classList.remove('active-page');
+        });
+
+        // Tunjuk page yang dipilih
+        document.getElementById(pageId).classList.add('active-page');
+    }
+
+    function goHome() {
+        goToPage('home-page');
+    }
+
+    // FUNGSI MATEMATIK
+    function tukarUnit(){
+        let n = document.getElementById('nilai').value;
+        let out = document.getElementById('outUnit');
+        let unit = document.getElementById('unit').value;
+
+        if(n === "" || n < 0){
+            out.innerHTML = "Sila masukkan nilai yang sah.";
+            return;
+        }
+        
+        if(unit === "kb-mb"){
+            out.innerHTML = n + " KB = <span style='color:var(--blue);font-size:1.2em'>" + (n/1024).toFixed(4) + " MB</span>";
+        }else{
+            out.innerHTML = n + " MB = <span style='color:var(--blue);font-size:1.2em'>" + (n*1024).toFixed(2) + " KB</span>";
+        }
+    }
+
+    function kiraImej(){
+        let l = document.getElementById('lebar').value;
+        let t = document.getElementById('tinggi').value;
+        let w = document.getElementById('warna').value;
+        
+        if(l && t && w){
+            let bit = l * t * w;
+            // Tukar bit ke Byte (/8), Byte ke KB (/1024), KB ke MB (/1024)
+            let mb = bit / 8 / 1024 / 1024;
+            document.getElementById('outImej').innerHTML = "Saiz imej ≈ <span style='color:var(--blue);font-size:1.2em'>" + mb.toFixed(4) + " MB</span>";
+        } else {
+            document.getElementById('outImej').innerHTML = "Sila isi semua ruang.";
+        }
+    }
+
+    function kiraAudio(){
+        let b = document.getElementById('bitrate').value;
+        let d = document.getElementById('durasi').value;
+
+        if(b && d){
+            // Bitrate biasanya dalam kbps (kilobit per second). 
+            // Formula: (kbps * saat) / 8 = Kilobyte. Bahagi 1024 untuk MB.
+            let totalKilobit = b * d;
+            let totalKilobyte = totalKilobit / 8;
+            let mb = totalKilobyte / 1024;
+            document.getElementById('outAudio').innerHTML = "Saiz audio ≈ <span style='color:var(--blue);font-size:1.2em'>" + mb.toFixed(4) + " MB</span>";
+        } else {
+            document.getElementById('outAudio').innerHTML = "Sila isi semua ruang.";
+        }
+    }
+</script>
+
+</body>
+</html>
